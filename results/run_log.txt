@@ -1,0 +1,42 @@
+==========================================================
+ GPU Specialization Capstone - multi-library image pipeline
+==========================================================
+GPU             : NVIDIA L4 (SM 8.9, 58 SMs)
+CUDA runtime    : 11.3
+NPP version     : 11.3.3
+cuFFT version   : 10402
+Input / output  : data/input -> data/output
+Box mask        : 5x5
+Gamma           : 0.750
+FFT cutoff      : 0.250 of Nyquist
+Edge threshold  : 32
+CPU reference   : enabled
+----------------------------------------------------------
+[   1/ 400] synth_00000.pgm           128x128   gpu  71.493 ms | fft   0.105 ms | cpu    0.560 ms | x0.0
+[   2/ 400] synth_00001.pgm           128x128   gpu   0.046 ms | fft   0.032 ms | cpu    0.666 ms | x14.4
+[   3/ 400] synth_00002.pgm           128x128   gpu   0.075 ms | fft   0.054 ms | cpu    0.855 ms | x11.5
+[   4/ 400] synth_00003.pgm           128x128   gpu   0.076 ms | fft   0.052 ms | cpu    0.855 ms | x11.3
+[   5/ 400] synth_00004.pgm           128x128   gpu   0.071 ms | fft   0.053 ms | cpu    1.014 ms | x14.3
+[  50/ 400] synth_00049.pgm           128x128   gpu   0.074 ms | fft   0.056 ms | cpu    0.949 ms | x12.8
+[ 100/ 400] synth_00099.pgm           128x128   gpu   0.061 ms | fft   0.049 ms | cpu    0.630 ms | x10.4
+[ 150/ 400] synth_00149.pgm           128x128   gpu   0.071 ms | fft   0.060 ms | cpu    1.300 ms | x18.4
+[ 200/ 400] synth_00199.pgm           128x128   gpu   0.088 ms | fft   0.063 ms | cpu    0.956 ms | x10.9
+[ 250/ 400] synth_00249.pgm           128x128   gpu   0.067 ms | fft   0.051 ms | cpu    0.500 ms | x7.5
+[ 300/ 400] synth_00299.pgm           128x128   gpu   0.059 ms | fft   0.049 ms | cpu    0.633 ms | x10.7
+[ 350/ 400] synth_00349.pgm           128x128   gpu   0.074 ms | fft   0.055 ms | cpu    0.997 ms | x13.5
+[ 400/ 400] synth_00399.pgm           128x128   gpu   0.083 ms | fft   0.070 ms | cpu    0.515 ms | x6.2
+----------------------------------------------------------
+Images processed        : 400  (skipped 0)
+Total pixels            : 6.55 MPix
+GPU  NPP+kernels total  : 100.765 ms
+GPU  cuFFT total        : 22.428 ms
+Thrust analytics total  : 159.472 ms
+Mean per image (GPU)    : 0.252 ms
+CPU  reference total    : 313.442 ms
+Mean per image (CPU)    : 0.784 ms
+Overall speedup         : 3.11x
+Mean abs GPU-CPU diff   : 1.2982 intensity levels
+Throughput (GPU path)   : 65.04 MPix/s
+Metrics CSV             : results/metrics.csv
+Histogram CSV           : results/histogram.csv
+==========================================================

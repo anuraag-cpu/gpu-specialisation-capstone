@@ -1,0 +1,40 @@
+INSTALLATION
+============
+
+Requirements
+------------
+- NVIDIA GPU with CUDA support
+- CUDA Toolkit (includes nvcc, NPP, cuFFT and Thrust) - 11.x or 12.x tested
+- GNU make, a C++14 host compiler
+- Python 3 (dataset preparation only; stdlib is enough for synthetic data,
+  Pillow is needed only for --from conversion of jpg/png/etc.)
+
+Linux
+-----
+1. Confirm the toolkit is visible:
+       nvcc --version
+       nvidia-smi
+2. Build:
+       make
+   If CUDA is not in /usr/local/cuda:
+       make CUDA_PATH=/opt/cuda
+   If nvcc rejects the default architecture list (older toolkits):
+       make GENCODE=
+3. Run the full batch:
+       ./run.sh
+4. Outputs land in data/output/ and the execution log in data/run_log.txt
+
+Coursera lab environment
+------------------------
+The toolkit and a GPU are already present. Clone or copy this project into the
+lab, then run `make && ./run.sh`. Commit results/ (log, CSVs, charts) and a few files
+from data/output/ back to the repository as proof of execution.
+
+Troubleshooting
+---------------
+- "cannot find -lnppif" or "-lcufft": these libraries live in $CUDA_PATH/lib64;
+  pass the correct CUDA_PATH to make.
+- "No CUDA-capable device found": the session has no GPU attached; start the
+  GPU-enabled lab.
+- "No .pgm images found": populate data/input, e.g.
+      python3 tools/prepare_data.py --synth 400 --out data/input
